@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spendigator – Firmenausgaben prüfen mit KI</title>
+<meta name="description" content="Spendigator prüft Firmenausgaben mit KI und informiert die Finanzabteilung, wenn eine Zahlung gegen die Regeln verstößt.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<section class="consent" id="consent" aria-labelledby="consent-title" hidden>
+  <div class="wrap">
+    <h2 id="consent-title">Cookies auf dieser Website</h2>
+    <p>Wir speichern Ihre Auswahl in einem notwendigen Cookie. Ein Statistik-Cookie setzen wir nur, wenn Sie zustimmen. Die Statistik ist eine Demo und überträgt keine Daten. Mehr dazu in der <a href="datenschutz.html#cookies">Datenschutzerklärung</a>.</p>
+    <fieldset class="consent-options">
+      <legend>Ihre Auswahl</legend>
+      <div class="choice"><input type="checkbox" id="consent-necessary-box" checked disabled><label for="consent-necessary-box">Notwendig (immer aktiv)</label></div>
+      <div class="choice"><input type="checkbox" id="consent-stats"><label for="consent-stats">Statistik (Demo)</label></div>
+    </fieldset>
+    <div class="consent-actions">
+      <button type="button" class="button button--small" id="consent-all">Alle akzeptieren</button>
+      <button type="button" class="button button--small" id="consent-necessary">Nur notwendige</button>
+      <button type="button" class="button button--small" id="consent-save">Auswahl speichern</button>
+    </div>
+  </div>
+</section>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="44" height="44">Spendigator</a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul><li><a href="preise.html">Preise</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a class="cart-link" href="warenkorb.html">Warenkorb (<span data-cart-count>0</span>)</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">Regelwidrige Ausgaben? Spendigator schnappt zu.</h1>
+      <p class="lead">Ihre Mitarbeitenden reichen Belege ein, unsere KI prüft jede Zahlung nach den Regeln ihrer Gruppe. Verstöße landen sofort bei der Finanzabteilung, nicht erst beim Jahresabschluss.</p>
+      <div class="button-row">
+        <a class="button" href="preise.html">Preise ansehen</a>
+        <a class="button button--ghost" href="#ablauf">So funktioniert Spendigator</a>
+      </div>
+    </div>
+    <figure class="receipt" aria-labelledby="receipt-cap">
+      <span class="bite-tag" aria-hidden="true"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="28" height="28">Zugeschnappt</span>
+      <div class="receipt-head">
+        <figcaption id="receipt-cap" class="receipt-title">Beispiel: Reisekosten, Team Vertrieb</figcaption>
+        <p class="receipt-meta">Geprüft von Spendigator am 12.11.2026</p>
+      </div>
+      <ul>
+        <li><span>Bahn Wien–Salzburg, 2. Klasse</span><span class="amount">59,40 €</span><span class="status"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DDEEE2"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#2E6B4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Regelkonform</span></li>
+        <li><span>Hotel Salzburg, 1 Nacht</span><span class="amount">129,00 €</span><span class="status"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DDEEE2"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#2E6B4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Regelkonform</span></li>
+        <li class="flagged"><span>Flug Wien–London, 1. Klasse</span><span class="amount">2.340,00 €</span><span class="status"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#13302C"/><path d="M10 5v6" stroke="#F6C744" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.5" r="1.4" fill="#F6C744"/></svg> Markiert</span>
+          <p class="flag-note">Economy war ab 286,00 € verfügbar. Die Finanzabteilung wurde informiert.</p></li>
+      </ul>
+      <p class="receipt-sum"><span>Summe</span><span>2.528,40 €</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="section band" id="ablauf" aria-labelledby="ablauf-title">
+  <div class="wrap">
+    <h2 id="ablauf-title">So funktioniert Spendigator</h2>
+    <p class="lead">Vier Schritte vom Beleg bis zur Entscheidung.</p>
+    <ol class="steps">
+      <li><h3>Gruppen anlegen</h3><p>Teilen Sie Ihre Mitarbeitenden in Gruppen ein. Jede Gruppe bekommt eigene Berechtigungen und Regeln, zum Beispiel ein Reisebudget oder erlaubte Buchungsklassen.</p></li>
+      <li><h3>Belege einreichen</h3><p>Mitarbeitende melden jede Zahlung aus Unternehmensmitteln, etwa indem sie die Rechnung hochladen oder mit dem Handy fotografieren.</p></li>
+      <li><h3>KI prüft die Zahlung</h3><p>Spendigator liest den Beleg aus und vergleicht ihn mit den Regeln der jeweiligen Gruppe.</p></li>
+      <li><h3>Verantwortliche entscheiden</h3><p>Ist eine Zahlung nicht regelkonform, informiert Spendigator die Finanzabteilung oder die Budgetverantwortlichen. Sie prüfen den Fall und entscheiden.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="beispiel-title">
+  <div class="wrap split">
+    <figure>
+      <img class="shot" src="assets/img/app-uebersicht.svg" alt="Spendigator-Ausgabenübersicht mit einer markierten Flugbuchung" width="960" height="600">
+      <figcaption>Ansicht der Ausgabenübersicht. Grafik: Spendigator GmbH, eigene Erstellung. Details unter <a href="medien.html">Medien und Lizenzen</a>.</figcaption>
+    </figure>
+    <div>
+      <h2 id="beispiel-title">Ein Beispiel aus dem Alltag</h2>
+      <p>Jemand bucht einen Flug in der ersten Klasse, obwohl günstigere Optionen verfügbar waren. Spendigator erkennt, dass die Regel der Gruppe nur Economy erlaubt, und markiert die Zahlung.</p>
+      <p>Die Verantwortlichen sehen den Fall in ihrer Übersicht und prüfen, ob die Ausgabe gerechtfertigt war. Vielleicht gab es einen guten Grund, vielleicht nicht. Die Entscheidung bleibt bei Ihnen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="zielgruppe-title">
+  <div class="wrap split split--rev">
+    <div>
+      <h2 id="zielgruppe-title">Für Unternehmen mit kleinen Finanzabteilungen</h2>
+      <p>Wenn zwei Personen die Ausgaben von 50 Mitarbeitenden prüfen, bleibt keine Zeit, jeden Beleg einzeln anzusehen. Spendigator übernimmt die Routine. Ihr Team kümmert sich um die Ausnahmen.</p>
+    </div>
+    <ul class="check-list">
+      <li>Regeln pro Gruppe statt einer Richtlinie für alle</li>
+      <li>Jede Zahlung geprüft, nicht nur Stichproben</li>
+      <li>Benachrichtigung nur, wenn etwas auffällt</li>
+      <li>Export für die Buchhaltung, etwa als CSV oder PDF</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section cta-band" aria-labelledby="preise-title">
+  <div class="wrap">
+    <h2 id="preise-title">Zwei Pakete, monatlich oder jährlich</h2>
+    <p class="lead">Für Kleinunternehmen ab 59 € im Monat, für Großunternehmen ab 249 € im Monat. Bei jährlicher Zahlung sind zwei Monate gratis.</p>
+    <div class="button-row"><a class="button" href="preise.html">Pakete vergleichen</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="40" height="40">Spendigator</p>
+        <p>Ausgabenprüfung mit KI für Unternehmen mit kleinen Finanzabteilungen. Aus Wien.</p>
+      </div>
+      <nav aria-labelledby="f-recht">
+        <h2 id="f-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="medien.html">Medien und Lizenzen</a></li>
+          <li><button type="button" class="link-button" data-open-consent>Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-firma">
+        <h2 id="f-firma">Unternehmen</h2>
+        <ul>
+          <li><a href="ueber-uns.html">Über uns und unsere Marken</a></li>
+          <li><a href="kontakt.html">Kontakt aufnehmen</a></li>
+          <li><a href="preise.html">Pakete und Preise</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Demo-Website im Rahmen einer Lehrveranstaltung. Es werden keine echten Bestellungen angenommen und keine Daten übertragen.</p>
+      <p>© 2026 Spendigator GmbH</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

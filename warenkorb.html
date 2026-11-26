@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warenkorb – Spendigator</title>
+<meta name="description" content="Ihr Warenkorb und die Bestellung Ihres Spendigator-Pakets.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<section class="consent" id="consent" aria-labelledby="consent-title" hidden>
+  <div class="wrap">
+    <h2 id="consent-title">Cookies auf dieser Website</h2>
+    <p>Wir speichern Ihre Auswahl in einem notwendigen Cookie. Ein Statistik-Cookie setzen wir nur, wenn Sie zustimmen. Die Statistik ist eine Demo und überträgt keine Daten. Mehr dazu in der <a href="datenschutz.html#cookies">Datenschutzerklärung</a>.</p>
+    <fieldset class="consent-options">
+      <legend>Ihre Auswahl</legend>
+      <div class="choice"><input type="checkbox" id="consent-necessary-box" checked disabled><label for="consent-necessary-box">Notwendig (immer aktiv)</label></div>
+      <div class="choice"><input type="checkbox" id="consent-stats"><label for="consent-stats">Statistik (Demo)</label></div>
+    </fieldset>
+    <div class="consent-actions">
+      <button type="button" class="button button--small" id="consent-all">Alle akzeptieren</button>
+      <button type="button" class="button button--small" id="consent-necessary">Nur notwendige</button>
+      <button type="button" class="button button--small" id="consent-save">Auswahl speichern</button>
+    </div>
+  </div>
+</section>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="44" height="44">Spendigator</a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul><li><a href="preise.html">Preise</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a class="cart-link" href="warenkorb.html" aria-current="page">Warenkorb (<span data-cart-count>0</span>)</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<div class="wrap" data-cart-page>
+  <div class="page-head">
+    <h1>Warenkorb</h1>
+  </div>
+  <p class="demo-note"><strong>Demo:</strong> Dies ist ein Übungs-Webshop. Bestellungen werden nicht ausgeführt, es werden keine Zahlungsdaten abgefragt und keine Daten übertragen.</p>
+  <p class="status-msg" id="cart-status" role="status" aria-live="polite"></p>
+
+  <div id="cart-empty" hidden>
+    <h2>Ihr Warenkorb ist leer</h2>
+    <p>Wählen Sie ein Paket aus, um es zu bestellen.</p>
+    <a class="button" href="preise.html">Pakete ansehen</a>
+  </div>
+
+  <section id="cart-area" aria-labelledby="cart-heading" hidden>
+    <h2 id="cart-heading" tabindex="-1">Ihre Auswahl</h2>
+    <div class="table-scroll" role="region" aria-label="Tabelle Warenkorb" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Paket</th><th scope="col">Abrechnung</th><th scope="col">Menge</th><th scope="col" class="num">Preis netto</th><th scope="col"><span class="visually-hidden">Aktion</span></th></tr></thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="3">Zwischensumme netto</th><td class="num" id="sum-net"></td><td></td></tr>
+          <tr><th scope="row" colspan="3">Umsatzsteuer 20 %</th><td class="num" id="sum-vat"></td><td></td></tr>
+          <tr><th scope="row" colspan="3">Gesamtbetrag</th><td class="num" id="sum-gross"></td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="checkout" aria-labelledby="checkout-title" hidden>
+    <h2 id="checkout-title">Bestellung abschließen</h2>
+    <p>Pflichtfelder sind mit einem Stern (<span class="req">*</span>) gekennzeichnet.</p>
+    <div class="error-summary" role="alert" tabindex="-1" hidden><h2>Bitte korrigieren Sie Ihre Angaben</h2><ul></ul></div>
+    <form class="form" id="order-form" novalidate>
+      <fieldset>
+        <legend>Ihr Unternehmen</legend>
+        <div class="field"><label for="firma">Firmenname <span class="req" aria-hidden="true">*</span></label><input type="text" id="firma" name="firma" autocomplete="organization" data-required data-label="den Firmennamen" aria-required="true" aria-describedby="firma-error"><span class="error-text" id="firma-error" data-error></span></div>
+        <div class="field"><label for="uid">UID-Nummer (optional)</label><span class="hint" id="uid-hint">Zum Beispiel ATU12345678</span><input type="text" id="uid" name="uid" aria-describedby="uid-hint uid-error"><span class="error-text" id="uid-error" data-error></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Ansprechperson</legend>
+        <div class="field"><label for="vorname">Vorname <span class="req" aria-hidden="true">*</span></label><input type="text" id="vorname" name="vorname" autocomplete="given-name" data-required data-label="Ihren Vornamen" aria-required="true" aria-describedby="vorname-error"><span class="error-text" id="vorname-error" data-error></span></div>
+        <div class="field"><label for="nachname">Nachname <span class="req" aria-hidden="true">*</span></label><input type="text" id="nachname" name="nachname" autocomplete="family-name" data-required data-label="Ihren Nachnamen" aria-required="true" aria-describedby="nachname-error"><span class="error-text" id="nachname-error" data-error></span></div>
+        <div class="field"><label for="email">E-Mail-Adresse <span class="req" aria-hidden="true">*</span></label><span class="hint" id="email-hint">An diese Adresse würden wir die Rechnung und die Zugangsdaten senden.</span><input type="email" id="email" name="email" autocomplete="email" data-required data-label="Ihre E-Mail-Adresse" aria-required="true" aria-describedby="email-hint email-error"><span class="error-text" id="email-error" data-error></span></div>
+        <div class="field"><label for="telefon">Telefonnummer (optional)</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" aria-describedby="telefon-error"><span class="error-text" id="telefon-error" data-error></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Rechnungsadresse</legend>
+        <div class="field"><label for="strasse">Straße und Hausnummer <span class="req" aria-hidden="true">*</span></label><input type="text" id="strasse" name="strasse" autocomplete="address-line1" data-required data-label="Straße und Hausnummer" aria-required="true" aria-describedby="strasse-error"><span class="error-text" id="strasse-error" data-error></span></div>
+        <div class="field"><label for="plz">Postleitzahl <span class="req" aria-hidden="true">*</span></label><input type="text" id="plz" name="plz" autocomplete="postal-code" data-required data-label="die Postleitzahl" aria-required="true" inputmode="numeric" data-pattern="^[0-9]{4,5}$" data-msg="Bitte geben Sie eine Postleitzahl mit 4 oder 5 Ziffern ein." aria-describedby="plz-error"><span class="error-text" id="plz-error" data-error></span></div>
+        <div class="field"><label for="ort">Ort <span class="req" aria-hidden="true">*</span></label><input type="text" id="ort" name="ort" autocomplete="address-level2" data-required data-label="den Ort" aria-required="true" aria-describedby="ort-error"><span class="error-text" id="ort-error" data-error></span></div>
+        <div class="field"><label for="land">Land <span class="req" aria-hidden="true">*</span></label>
+          <select id="land" name="land" autocomplete="country-name" aria-required="true">
+            <option>Österreich</option><option>Deutschland</option><option>Schweiz</option><option>Anderes EU-Land</option>
+          </select></div>
+      </fieldset>
+      <fieldset data-radio-required data-msg="Bitte wählen Sie eine Zahlungsart." id="zahlung-group" aria-describedby="zahlung-error">
+        <legend>Zahlungsart <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choice"><input type="radio" name="zahlung" id="z-rechnung" value="rechnung"><label for="z-rechnung">Kauf auf Rechnung</label></div>
+        <div class="choice"><input type="radio" name="zahlung" id="z-sepa" value="sepa"><label for="z-sepa">SEPA-Lastschrift</label></div>
+        <div class="choice"><input type="radio" name="zahlung" id="z-karte" value="karte"><label for="z-karte">Kreditkarte</label></div>
+        <span class="error-text" id="zahlung-error" data-error></span>
+      </fieldset>
+      <div class="field">
+        <div class="choice"><input type="checkbox" id="lizenz-ok" name="lizenz-ok" data-required data-label="Lizenzbedingungen" data-msg="Bitte akzeptieren Sie die Lizenzbedingungen." aria-required="true" aria-describedby="lizenz-ok-error">
+          <label for="lizenz-ok">Ich habe die <a href="lizenz.html">Lizenzbedingungen</a> gelesen und akzeptiere sie. <span class="req" aria-hidden="true">*</span></label></div>
+        <span class="error-text" id="lizenz-ok-error" data-error></span>
+      </div>
+      <p>Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <button type="submit" class="button">Zahlungspflichtig bestellen</button>
+    </form>
+  </section>
+
+  <section class="confirm" id="confirmation" aria-labelledby="confirm-title" hidden>
+    <h2 id="confirm-title">Vielen Dank für Ihre Bestellung</h2>
+    <p>Ihre Bestellnummer: <strong id="order-number"></strong></p>
+    <p>Gesamtbetrag: <strong id="order-total"></strong>. Die Zugangsdaten würden an <strong id="order-email"></strong> gesendet.</p>
+    <p><strong>Demo:</strong> Es wurde keine echte Bestellung ausgelöst. Ihre Eingaben wurden weder gespeichert noch übertragen.</p>
+    <a class="button button--ghost" href="index.html">Zur Startseite</a>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="40" height="40">Spendigator</p>
+        <p>Ausgabenprüfung mit KI für Unternehmen mit kleinen Finanzabteilungen. Aus Wien.</p>
+      </div>
+      <nav aria-labelledby="f-recht">
+        <h2 id="f-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="medien.html">Medien und Lizenzen</a></li>
+          <li><button type="button" class="link-button" data-open-consent>Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-firma">
+        <h2 id="f-firma">Unternehmen</h2>
+        <ul>
+          <li><a href="ueber-uns.html">Über uns und unsere Marken</a></li>
+          <li><a href="kontakt.html">Kontakt aufnehmen</a></li>
+          <li><a href="preise.html">Pakete und Preise</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Demo-Website im Rahmen einer Lehrveranstaltung. Es werden keine echten Bestellungen angenommen und keine Daten übertragen.</p>
+      <p>© 2026 Spendigator GmbH</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

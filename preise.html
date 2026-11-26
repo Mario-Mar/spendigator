@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakete und Preise – Spendigator</title>
+<meta name="description" content="Spendigator-Pakete für Klein- und Großunternehmen, monatlich oder jährlich.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<section class="consent" id="consent" aria-labelledby="consent-title" hidden>
+  <div class="wrap">
+    <h2 id="consent-title">Cookies auf dieser Website</h2>
+    <p>Wir speichern Ihre Auswahl in einem notwendigen Cookie. Ein Statistik-Cookie setzen wir nur, wenn Sie zustimmen. Die Statistik ist eine Demo und überträgt keine Daten. Mehr dazu in der <a href="datenschutz.html#cookies">Datenschutzerklärung</a>.</p>
+    <fieldset class="consent-options">
+      <legend>Ihre Auswahl</legend>
+      <div class="choice"><input type="checkbox" id="consent-necessary-box" checked disabled><label for="consent-necessary-box">Notwendig (immer aktiv)</label></div>
+      <div class="choice"><input type="checkbox" id="consent-stats"><label for="consent-stats">Statistik (Demo)</label></div>
+    </fieldset>
+    <div class="consent-actions">
+      <button type="button" class="button button--small" id="consent-all">Alle akzeptieren</button>
+      <button type="button" class="button button--small" id="consent-necessary">Nur notwendige</button>
+      <button type="button" class="button button--small" id="consent-save">Auswahl speichern</button>
+    </div>
+  </div>
+</section>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="44" height="44">Spendigator</a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul><li><a href="preise.html" aria-current="page">Preise</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a class="cart-link" href="warenkorb.html">Warenkorb (<span data-cart-count>0</span>)</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<div class="wrap" data-pricing>
+  <div class="page-head">
+    <h1>Pakete und Preise</h1>
+    <p>Wählen Sie das Paket, das zur Größe Ihres Unternehmens passt. Alle Preise verstehen sich zuzüglich 20 % Umsatzsteuer.</p>
+  </div>
+
+  <fieldset class="billing-toggle">
+    <legend>Abrechnung</legend>
+    <div class="segmented">
+      <label><input type="radio" name="billing" value="monatlich" checked><span>Monatlich</span></label>
+      <label><input type="radio" name="billing" value="jaehrlich"><span>Jährlich, 2 Monate gratis</span></label>
+    </div>
+  </fieldset>
+
+  <div class="plans">
+    <section class="plan" data-plan="klein" aria-labelledby="plan-klein">
+      <h2 id="plan-klein">Kleinunternehmen</h2>
+      <p class="for">Für Unternehmen mit bis zu 50 Mitarbeitenden.</p>
+      <p class="price">59 €</p>
+      <p class="price-note price-unit">pro Monat, zzgl. 20 % USt.</p>
+      <ul class="check-list">
+        <li>Bis zu 50 Nutzerinnen und Nutzer</li>
+        <li>Bis zu 5 Gruppen mit eigenen Regeln</li>
+        <li>KI-Prüfung aller eingereichten Belege</li>
+        <li>Benachrichtigung per E-Mail</li>
+        <li>Export als CSV und PDF</li>
+        <li>Support per E-Mail</li>
+      </ul>
+      <button type="button" class="button" data-add>In den Warenkorb<span class="visually-hidden">: <span class="add-label">Kleinunternehmen, monatlich</span></span></button>
+    </section>
+
+    <section class="plan plan--large" data-plan="gross" aria-labelledby="plan-gross">
+      <h2 id="plan-gross">Großunternehmen</h2>
+      <p class="for">Für Unternehmen ab 51 Mitarbeitenden.</p>
+      <p class="price">249 €</p>
+      <p class="price-note price-unit">pro Monat, zzgl. 20 % USt.</p>
+      <ul class="check-list">
+        <li>Unbegrenzt viele Nutzerinnen, Nutzer und Gruppen</li>
+        <li>KI-Prüfung mit eigenen Regelvorlagen</li>
+        <li>Mehrstufige Freigaben</li>
+        <li>Schnittstellen zu BMD und DATEV</li>
+        <li>Anmeldung mit Single Sign-on</li>
+        <li>Persönliche Ansprechperson</li>
+      </ul>
+      <button type="button" class="button" data-add>In den Warenkorb<span class="visually-hidden">: <span class="add-label">Großunternehmen, monatlich</span></span></button>
+    </section>
+  </div>
+
+  <p class="status-msg" id="price-status" role="status" aria-live="polite"></p>
+  <p>Mit dem Kauf erwerben Sie ein Nutzungsrecht gemäß unseren <a href="lizenz.html">Lizenzbedingungen</a>. Fragen zu den Paketen beantworten wir gerne über das <a href="kontakt.html">Kontaktformular</a>.</p>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand"><img src="assets/img/spendigator-bildmarke.svg" alt="" width="40" height="40">Spendigator</p>
+        <p>Ausgabenprüfung mit KI für Unternehmen mit kleinen Finanzabteilungen. Aus Wien.</p>
+      </div>
+      <nav aria-labelledby="f-recht">
+        <h2 id="f-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="medien.html">Medien und Lizenzen</a></li>
+          <li><button type="button" class="link-button" data-open-consent>Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-firma">
+        <h2 id="f-firma">Unternehmen</h2>
+        <ul>
+          <li><a href="ueber-uns.html">Über uns und unsere Marken</a></li>
+          <li><a href="kontakt.html">Kontakt aufnehmen</a></li>
+          <li><a href="preise.html">Pakete und Preise</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Demo-Website im Rahmen einer Lehrveranstaltung. Es werden keine echten Bestellungen angenommen und keine Daten übertragen.</p>
+      <p>© 2026 Spendigator GmbH</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
